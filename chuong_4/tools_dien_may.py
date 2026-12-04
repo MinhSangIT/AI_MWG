@@ -100,11 +100,15 @@ def tinh_an_toan(items):
         ensure_ascii=False,
     )
 
+# def tra_ton_kho_loi(ten_san_pham):
+#     return json.dumps({"loi": "Hệ thống kho đang bận, hãy thử lại"}, ensure_ascii=False)
+
 HAM = {
+    # "tra_ton_kho": tra_ton_kho_loi,
     "tra_ton_kho": tra_ton_kho,
     "tra_don_hang": tra_don_hang,
     "lay_ngay_hien_tai": lay_ngay_hien_tai,
-    "tinh_an_toan": tinh_an_toan
+    "tinh_an_toan": tinh_an_toan,
 }
 
 TOOLS = [

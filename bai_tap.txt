@@ -600,3 +600,263 @@ vd: khieu_nai xác nhận lý do hợp lý chuyển cho quản lý duyệt hoàn
         }
     }
 }
+
+chuong 4:
+1d 2b 3a 4c 5b 6 7a 8c 
+
+
+bai 1:
+| STT | Tin nhắn | Nhãn | tool | trả lời
+| 1 | Mình cần mua tivi 55 inch cho phòng khách, khoảng 15 triệu, cần gấp trong tuần này. | `tu_van` | tra_ton_kho | Có sẵn 12 chiếc tivi 55 inch, giá 14.990.000đ — đúng trong ngân sách 15 triệu của bạn. Hàng có sẵn nên giao trong tuần này không thành vấn đề. Bạn muốn mình hỗ trợ thêm gì không (màu, hãng, phụ kiện)? 
+| 2 | Tủ lạnh nhà mình đang bị chảy nước, còn bảo hành không shop? | `khac`* | x | Mình là trợ lý của cửa hàng điện máy, hỗ trợ về mua hàng và đơn hàng. Bạn cần mình giúp gì thêm không?
+| 3 | Máy giặt giao trễ 3 ngày mà không ai báo, mình rất bực. | `khac` | x | Mình là trợ lý của cửa hàng điện máy, hỗ trợ về mua hàng và đơn hàng. Bạn cần mình giúp gì thêm không?
+| 4 | Hôm nay trời đẹp quá nhỉ! | `khac` | x | Mình là trợ lý của cửa hàng điện máy, hỗ trợ về mua hàng và đơn hàng. Bạn cần mình giúp gì thêm không?
+| 5 | Cho mình hỏi laptop cho dân thiết kế đồ họa, ngân sách thoải mái | `tu_van` | Chào bạn! Với ngân sách thoải mái cho dân thiết kế đồ họa, mình gợi ý một số dòng laptop cao cấp phù hợp:...
+| 6 | Đơn DH001 giao tới đâu | `tra_don` | tra_don_hang | Đơn DH001 đang trong tình trạng **đang giao**, dự kiến giao ngày **28/11/2026**
+| 7 | Máy lạnh giao trễ, nhân viên không báo | `khac` | x| Mình là trợ lý của cửa hàng điện máy, hỗ trợ về mua hàng và đơn hàng. Bạn cần mình giúp gì thêm không?
+
+tin: 2, 3, 7 chưa đúng do router chưa dịnh nghia khuyeu nai, bao bao_hanh
+đề xuất sửa chỉnh lại router thêm 
+"khieu_nai": {
+        "system": "Bạn là nhân viên tiếp nhận và xử lý khiếu nại. Trả lời ngắn gọn bằng tiếng Việt.",
+        "tools": ["tra_don_hang", "lay_ngay_hien_tai"],
+    },
+nhận xét: sau khi chỉnh router gán nhãn chuẩn và kq chính Xác. dùng qwen/qwen3.8-27b thấy nhanh và chính xác chưa cần gpt_120b
+
+bai 2:
+lan 1: chay agent.py
+
+========== CÂU 1 ==========
+Người dùng: Tivi 55 inch còn hàng không và giá bao nhiêu?
+{'so_lan_goi': 1, 'tong_token': 515}
+  [bước 1] gọi tra_ton_kho({"ten_san_pham":"tivi 55 inch"})
+{'so_lan_goi': 2, 'tong_token': 1093}
+Trợ lý: Tivi 55 inch còn 12 chiếc, giá 14.990.000 VND.
+
+========== CÂU 2 ==========
+Người dùng: Đơn DH001 giao tới đâu rồi?
+{'so_lan_goi': 3, 'tong_token': 1580}
+  [bước 1] gọi tra_don_hang({"ma_don":"DH001"})
+{'so_lan_goi': 4, 'tong_token': 2142}
+Trợ lý: Đơn DH001 hiện đang ở trạng thái **đang giao** và dự kiến sẽ đến vào ngày **28/11/2026**.
+
+========== CÂU 3 ==========
+Người dùng: Hôm nay là thứ mấy?
+{'so_lan_goi': 5, 'tong_token': 2628}
+  [bước 1] gọi lay_ngay_hien_tai({})
+{'so_lan_goi': 6, 'tong_token': 3169}
+Trợ lý: Hôm nay là Thứ Năm, ngày 03/12/2026.
+
+========== CÂU 4 ==========
+Người dùng: Máy giặt giao trễ 3 ngày mà không ai báo, mình rất bực
+{'so_lan_goi': 7, 'tong_token': 3718}
+Trợ lý: Xin lỗi anh/chị vì sự bất tiện này. Anh/chị vui lòng cung cấp mã đơn hàng để mình kiểm tra tình trạng và ngày giao dự kiến nhé.
+
+========== CÂU 5 ==========
+Người dùng: Hôm nay trời đẹp quá nhỉ!
+{'so_lan_goi': 8, 'tong_token': 4222}
+Trợ lý: Đúng vậy, hôm nay thật tuyệt vời! Bạn cần hỗ trợ gì về sản phẩm hoặc đơn hàng không?
+
+lan 2:
+
+========== CÂU 1 ==========
+Người dùng: Tivi 55 inch còn hàng không và giá bao nhiêu?
+{'so_lan_goi': 1, 'tong_token': 497}
+  [bước 1] gọi tra_ton_kho({"ten_san_pham":"tivi 55 inch"})
+{'so_lan_goi': 2, 'tong_token': 1057}
+Trợ lý: Tivi 55 inch còn 12 chiếc, giá 14.990.000 VND.
+
+========== CÂU 2 ==========
+Người dùng: Đơn DH001 giao tới đâu rồi?
+{'so_lan_goi': 3, 'tong_token': 1544}
+  [bước 1] gọi tra_don_hang({"ma_don":"DH001"})
+{'so_lan_goi': 4, 'tong_token': 2107}
+Trợ lý: Đơn DH001 hiện đang ở trạng thái **đang giao**, dự kiến sẽ tới tay bạn vào ngày **28/11/2026**.
+
+========== CÂU 3 ==========
+Người dùng: Hôm nay là thứ mấy?
+{'so_lan_goi': 5, 'tong_token': 2587}
+  [bước 1] gọi lay_ngay_hien_tai({})
+{'so_lan_goi': 6, 'tong_token': 3122}
+Trợ lý: Hôm nay là Thứ Năm, ngày 03/12/2026.
+
+========== CÂU 4 ==========
+Người dùng: Máy giặt giao trễ 3 ngày mà không ai báo, mình rất bực
+{'so_lan_goi': 7, 'tong_token': 3662}
+Trợ lý: Xin lỗi anh/chị vì sự bất tiện này. Anh/chị vui lòng cung cấp mã đơn hàng để mình kiểm tra tình trạng và ngày giao dự kiến nhé.
+
+========== CÂU 5 ==========
+Người dùng: Hôm nay trời đẹp quá nhỉ!
+{'so_lan_goi': 8, 'tong_token': 4154}
+Trợ lý: Đúng rồi, hôm nay thật tuyệt vời! Bạn có cần tư vấn gì về sản phẩm điện máy không?
+
+lan 1 : router 
+Tin 1: Tivi 55 inch còn hàng không và giá bao nhiêu?
+{'so_lan_goi': 1, 'tong_token': 275}
+[router] nhãn: tu_van
+{'so_lan_goi': 2, 'tong_token': 614}
+  [bước 1] gọi tra_ton_kho({"ten_san_pham":"tivi 55 inch"})
+{'so_lan_goi': 3, 'tong_token': 1016}
+Trợ lý: Tivi 55 inch còn 12 chiếc, giá 14.990.000 VND. 
+
+--------------------------------------------------
+Tin 2: Đơn DH001 giao tới đâu rồi?
+{'so_lan_goi': 4, 'tong_token': 1285}
+[router] nhãn: tra_don
+{'so_lan_goi': 5, 'tong_token': 1863}
+  [bước 1] gọi tra_don_hang({"ma_don":"DH001"})
+{'so_lan_goi': 6, 'tong_token': 2262}
+Trợ lý: Đơn DH001 hiện đang **đang giao** và dự kiến sẽ tới tay bạn vào ngày **28/11/2026**. 
+
+--------------------------------------------------
+Tin 3: Hôm nay là thứ mấy?
+{'so_lan_goi': 7, 'tong_token': 2526}
+[router] nhãn: khac
+Trợ lý: Mình là trợ lý của cửa hàng điện máy, hỗ trợ về mua hàng và đơn hàng. Bạn cần mình giúp gì thêm không? 
+
+--------------------------------------------------
+Tin 4: Máy giặt giao trễ 3 ngày mà không ai báo, mình rất bực
+{'so_lan_goi': 8, 'tong_token': 2802}
+[router] nhãn: khieu_nai
+{'so_lan_goi': 9, 'tong_token': 3163}
+Trợ lý: Chúng tôi rất tiếc vì sự bất tiện này. Để kiểm tra chi tiết và hỗ trợ nhanh nhất, bạn vui lòng cung cấp mã đơn hàng của mình nhé. 
+
+--------------------------------------------------
+Tin 5: Hôm nay trời đẹp quá nhỉ!
+{'so_lan_goi': 10, 'tong_token': 3425}
+[router] nhãn: khac
+Trợ lý: Mình là trợ lý của cửa hàng điện máy, hỗ trợ về mua hàng và đơn hàng. Bạn cần mình giúp gì thêm không? 
+
+lan 2
+
+Tin 1: Tivi 55 inch còn hàng không và giá bao nhiêu?
+{'so_lan_goi': 1, 'tong_token': 275}
+[router] nhãn: tu_van
+{'so_lan_goi': 2, 'tong_token': 614}
+  [bước 1] gọi tra_ton_kho({"ten_san_pham":"tivi 55 inch"})
+{'so_lan_goi': 3, 'tong_token': 1016}
+Trợ lý: Tivi 55 inch còn 12 chiếc, giá 14.990.000 VND. 
+
+--------------------------------------------------
+Tin 2: Đơn DH001 giao tới đâu rồi?
+{'so_lan_goi': 4, 'tong_token': 1286}
+[router] nhãn: tra_don
+{'so_lan_goi': 5, 'tong_token': 1603}
+  [bước 1] gọi tra_don_hang({"ma_don":"DH001"})
+{'so_lan_goi': 6, 'tong_token': 1993}
+Trợ lý: Đơn DH001 hiện đang **đang giao**, dự kiến sẽ giao tới bạn vào ngày **28/11/2026**. 
+
+--------------------------------------------------
+Tin 3: Hôm nay là thứ mấy?
+{'so_lan_goi': 7, 'tong_token': 2256}
+[router] nhãn: khac
+Trợ lý: Mình là trợ lý của cửa hàng điện máy, hỗ trợ về mua hàng và đơn hàng. Bạn cần mình giúp gì thêm không? 
+
+--------------------------------------------------
+Tin 4: Máy giặt giao trễ 3 ngày mà không ai báo, mình rất bực
+{'so_lan_goi': 8, 'tong_token': 2532}
+[router] nhãn: khieu_nai
+{'so_lan_goi': 9, 'tong_token': 2875}
+Trợ lý: Xin lỗi quý khách vì sự bất tiện này. Để chúng tôi kiểm tra chi tiết, xin vui lòng cung cấp mã đơn hàng (ví dụ: DH001). Cảm ơn quý khách! 
+
+--------------------------------------------------
+Tin 5: Hôm nay trời đẹp quá nhỉ!
+{'so_lan_goi': 10, 'tong_token': 3137}
+[router] nhãn: khac
+Trợ lý: Mình là trợ lý của cửa hàng điện máy, hỗ trợ về mua hàng và đơn hàng. Bạn cần mình giúp gì thêm không? 
+
+nhận xét mình chuyển qua gpt_120b vì khi chay router m thấy tổng token nhỏ hơn. qwen/qw tự nhiên hơn nhưng tốn token nhiều. cả agent, agent lần đầu tốn nhiều token hơn. router lần 2 ít token hơn.
+router  lần 2 ít hơn agent
+
+bai 3:
+
+a) toi_da_buoc=1
+Khách: Tivi 55 inch còn hàng không?
+{'so_lan_goi': 1, 'tong_token': 274}
+[router] nhãn: tu_van
+{'so_lan_goi': 2, 'tong_token': 608}
+  [bước 1] gọi tra_ton_kho({"ten_san_pham":"tivi 55 inch"})
+  [dừng] hết số bước
+Trợ lý: Xin lỗi, mình chưa xử lý xong yêu cầu này. Mình sẽ chuyển cho nhân viên hỗ trợ bạn.
+
+b) 
+========== CÂU 1 ==========
+Người dùng: Tivi 55 inch còn hàng không?
+{'so_lan_goi': 1, 'tong_token': 505}
+  [bước 1] gọi tra_ton_kho({"ten_san_pham":"tivi 55 inch"})
+{'so_lan_goi': 2, 'tong_token': 1068}
+Trợ lý: Xin lỗi, hệ thống đang gặp lỗi. Quý khách vui lòng thử lại hoặc cung cấp thêm thông tin chi tiết để tôi hỗ trợ tốt hơn.
+
+========== CÂU 2 ==========
+Người dùng: tivi 55 inch còn hàng
+{'so_lan_goi': 3, 'tong_token': 1557}
+  [dừng] lặp lời gọi: tra_ton_kho
+Trợ lý: Xin lỗi, mình chưa xử lý xong yêu cầu này. Mình sẽ chuyển cho nhân viên hỗ trợ bạn.
+
+c)
+Tin 2: Tivi 55 inch còn hàng không?
+{'so_lan_goi': 3, 'tong_token': 860}
+[router] nhãn: tu_van
+{'so_lan_goi': 4, 'tong_token': 1192}
+  [dừng] vượt ngân sách token: 332
+Trợ lý: Xin lỗi, mình chưa xử lý xong yêu cầu này. Mình sẽ chuyển cho nhân viên hỗ trợ bạn. 
+
+nhận xét:
+toi_da_buoc: chặn Agent chạy quá nhiều vòng.
+Phát hiện lặp: chặn Agent gọi lại đúng công cụ với cùng tham số.
+toi_da_token: chặn chi phí vượt ngân sách.
+
+câu 9: 
+a) llm vì llm xử lý ngôn ngữ linh hoạt chuẩn hơn 
+b) workflow vì bietes trước việc cần làm
+c) agent cô hỏi chung chung cần hỏi lại 
+
+cau 10:
+**Hệ thống xử lý yêu cầu hoàn tiền:**
+
+Tin nhắn khách hàng
+↓
+**1. Router:** Phân loại tin nhắn và xác định nhãn `hoan_tien`.
+↓
+**2. Agent:** Sử dụng công cụ chỉ đọc `tra_don_hang` để tra cứu thông tin đơn hàng.
+
+Giới hạn Agent:
+- Tối đa 4 bước.
+- Tối đa 8.000 token.
+- Phát hiện và chặn lời gọi công cụ lặp.
+
+↓
+**3. Kiểm tra bằng code:**
+
+Kiểm tra các điều kiện:
+- Đơn hàng có thuộc về khách hàng đang yêu cầu hoàn tiền không?
+- Đơn hàng đã được giao chưa?
+- Số tiền yêu cầu hoàn có vượt quá giá trị đơn hàng không?
+- Đơn hàng đã được hoàn tiền trước đó chưa?
+
+Nếu không đạt điều kiện: Thông báo trung thực cho khách và chuyển nhân viên hỗ trợ xử lý.
+
+Nếu đạt tất cả điều kiện:
+↓
+**4. Tạo yêu cầu hoàn tiền:** Đưa yêu cầu vào trạng thái `CHỜ DUYỆT`. Chưa thực hiện chuyển tiền ngay.
+↓
+**5. Human-in-the-loop (con người kiểm duyệt):**
+
+- Nhân viên kiểm tra và xác nhận yêu cầu hoàn tiền.
+- Nếu số tiền vượt ngưỡng quy định thì cần quản lý phê duyệt.
+↓
+**6. Thực hiện hoàn tiền:** Hệ thống chỉ thực hiện hoàn tiền sau khi được người có thẩm quyền xác nhận.
+↓
+**7. Ghi log:** Lưu lại toàn bộ quá trình gồm:
+- Tin nhắn khách hàng.
+- Nhãn Router.
+- Các lời gọi công cụ và kết quả.
+- Kết quả kiểm tra bằng code.
+- Người phê duyệt và kết quả phê duyệt.
+- Trạng thái hoàn tiền.
+
+**Kết luận:**
+
+Hệ thống kết hợp Router, Agent, kiểm tra bằng code và Human-in-the-loop để đảm bảo quá trình hoàn tiền an toàn. 
+Agent chỉ được sử dụng công cụ đọc dữ liệu, không tự ý thực hiện hoàn tiền. 
+Việc hoàn tiền chỉ được thực hiện sau khi nhân viên hoặc quản lý có thẩm quyền phê duyệt.

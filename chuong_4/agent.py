@@ -25,14 +25,17 @@ def chay_tool(tool_call):
         "content": ket_qua,
     }
 
+CHUYEN_NHAN_VIEN = "Xin lỗi, mình chưa xử lý xong yêu cầu này. Mình sẽ chuyển cho nhân viên hỗ trợ bạn."
 
+
+da_goi = set()
 def tro_ly(cau_hoi, toi_da=6):
     messages = [
         {"role": "system", "content": SYSTEM},
         {"role": "user", "content": cau_hoi},
     ]
     for buoc in range(toi_da):
-        print(buoc)
+        # print(buoc)
 
         resp = ask(
             messages,
@@ -42,15 +45,20 @@ def tro_ly(cau_hoi, toi_da=6):
             max_completion_tokens=1500,
         )
         tin = resp.choices[0].message
-        if buoc == 2:
-            print(messages)
-        # print(tin)
-        print(tin.tool_calls)
+        # if buoc == 2:
+        #     print(messages)
+        # # print(tin)
+        # print(tin.tool_calls)
 
         if not tin.tool_calls:
             return tin.content  # không cần công cụ nữa: đây là câu trả lời cuối
         messages.append(tin)  # giữ lại yêu cầu gọi công cụ của mô hình
         for tc in tin.tool_calls:
+            dau_van_tay = (tc.function.name, tc.function.arguments)
+            if dau_van_tay in da_goi:  # gọi lại đúng lời gọi cũ: dấu hiệu quẩn
+                print(f"  [dừng] lặp lời gọi: {tc.function.name}")
+                return CHUYEN_NHAN_VIEN
+            da_goi.add(dau_van_tay)
             print(
                 f"  [bước {buoc + 1}] gọi {tc.function.name}({tc.function.arguments})"
             )
@@ -61,10 +69,18 @@ def tro_ly(cau_hoi, toi_da=6):
 if __name__ == "__main__":
     # print(tro_ly("Mua 2 tivi 55 inch samsung và 1 máy giặt 9kg thì tổng bao nhiêu tiền?"))
 
-    cau_hoi = ["Mua 2 tivi 55 inch và 1 máy giặt 9kg thì tổng bao nhiêu tiền?"]
+    cau_hoi = ["Tivi 55 inch còn hàng không?", "tivi 55 inch còn hàng"]
+
+    # cau_hoi = [
+    #     "Tivi 55 inch còn hàng không và giá bao nhiêu?",
+    #     "Đơn DH001 giao tới đâu rồi?",
+    #     "Hôm nay là thứ mấy?",
+    #     "Máy giặt giao trễ 3 ngày mà không ai báo, mình rất bực",
+    #     "Hôm nay trời đẹp quá nhỉ!",
+    # ]
 
     for i, cau in enumerate(cau_hoi, start=1):
-        print(f'\n========== CÂU {i} ==========')
-        print('Người dùng:', cau)
+        print(f"\n========== CÂU {i} ==========")
+        print("Người dùng:", cau)
         ket_qua = tro_ly(cau)
-        print('Trợ lý:', ket_qua)
+        print("Trợ lý:", ket_qua)
