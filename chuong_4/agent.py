@@ -1,7 +1,7 @@
 import json
 
-from common import ask
-from tools_dien_may import HAM, TOOLS
+from chuong_4.common import ask
+from chuong_4.tools_dien_may import HAM, TOOLS
 
 SYSTEM = """Bạn là nhân viên tư vấn của cửa hàng điện máy.
 Dùng công cụ để tra tồn kho, giá và đơn hàng, đừng đoán.

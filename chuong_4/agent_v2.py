@@ -1,6 +1,6 @@
 import json
-from common import ask
-from agent import chay_tool  # dùng lại hàm của Chương 3
+from chuong_4.common import ask
+from chuong_4.agent import chay_tool  # dùng lại hàm của Chương 3
 
 CHUYEN_NHAN_VIEN = "Xin lỗi, mình chưa xử lý xong yêu cầu này. Mình sẽ chuyển cho nhân viên hỗ trợ bạn."
 

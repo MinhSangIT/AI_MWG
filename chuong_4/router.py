@@ -1,16 +1,18 @@
-from common import ask
-from agent_v2 import chay_agent
-from tools_dien_may import TOOLS
+from chuong_4.common import ask
+from chuong_4.agent_v2 import chay_agent
+from chuong_4.tools_dien_may import TOOLS
+import chuong_5.rag_tool
 
-NHAN = ["tu_van", "tra_don", "khieu_nai", "khac"]
+NHAN = ["tu_van", "tra_don", "khieu_nai", "khac", "chinh_sach"]
 
 SYSTEM_ROUTER = """Phân loại tin nhắn của khách hàng cửa hàng điện máy vào đúng một nhãn.
 
 ### Nhãn
 - tu_van: hỏi mua, so sánh, giá, còn hàng, hoặc cần tư vấn nên chọn gì.
 - tra_don: hỏi tình trạng một đơn hàng, thường có mã đơn.
-- khieu_nai: phàn nàn về dịch vụ, giao hàng chậm hoặc trễc, thái độ nhân viên, sản phẩm lỗi.
+- khieu_nai:  phàn nàn, bức xúc về dịch vụ, giao hàng chậm, thái độ nhân viên.
 - khac: mọi tin còn lại, kể cả không liên quan đến cửa hàng.
+- chinh_sach: hỏi về quy định, điều kiện, thời gian, phí của bảo hành, đổi trả, hoàn tiền, giao hàng, lắp đặt, trả góp. 
 
 Chỉ trả về đúng một nhãn, không giải thích."""
 
@@ -27,9 +29,9 @@ ROUTES = {
         "system": "Bạn là nhân viên tiếp nhận và xử lý khiếu nại. Trả lời ngắn gọn bằng tiếng Việt.",
         "tools": ["tra_don_hang", "lay_ngay_hien_tai"],
     },
-    "bao_hanh": {
-        "system": "Bạn là nhân viên tiếp nhận và xử lý liên quan bảo hành. Trả lời ngắn gọn bằng tiếng Việt.",
-        "tools": ["tra_don_hang", "lay_ngay_hien_tai"],
+    "chinh_sach": {
+        "system": "Bạn là nhân viên tư vấn chính sách của cửa hàng điện máy. Luôn dùng công cụ tra_chinh_sach rồi chỉ trả lời dựa trên kết quả. Nếu kết quả không có thông tin, hãy nói 'Mình chưa có thông tin này' và đề nghị chuyển nhân viên. Cuối câu trả lời ghi nguồn dạng [tên mục]. Trả lời ngắn gọn bằng tiếng Việt.",
+        "tools": ["tra_chinh_sach"],
     },
 }
 

@@ -1,3 +1,60 @@
 hiện tại mình đang rảnh có thể học cả ngày. bắt đầu từ  2/12/2026 => chỉnh lại deadline. khi mở chương mới bạn đính kèm lại file ở cuối chat để mình k phải đi tìm lại ls để lấy file. và thêm mục lục cho flie luôn nhé. 
 lưu ý nội dung, ví dụ ưu bài toán thực tế tránh lý thuyết k dùng dc. ứng dung: ưu tiên học 1 được 100 hơn những ng học 1 biết 1.  . không chắc or k biết thì thôi k bịa vì mình mới học dễ phát sinh vấn đề sau nay (lưu ý này là rule chung cho toàn bộ tài liệu)
 
+Liên hệ với khóa học Agentic AI bạn đang học
+Bạn có thể hình dung:
+- LLM: Bộ não xử lý ngôn ngữ.
+- Prompt Engineering: Hướng dẫn LLM cách trả lời.
+- Tool Calling: Cho phép LLM gọi công cụ bên ngoài.
+- RAG: Cho phép LLM tìm kiếm và sử dụng kiến thức từ tài liệu.
+- Agent: Có thể tự quyết định khi nào cần sử dụng RAG hoặc công cụ khác để hoàn thành nhiệm vụ.
+
+| Thành phần | Chức năng |
+| Documents | Tài liệu PDF, Word, Excel... |
+| Chunking | Chia tài liệu thành các đoạn nhỏ |
+| Embedding | Chuyển đoạn văn thành vector số |
+| Vector Database | Lưu trữ vector để tìm kiếm |
+| Retrieval | Tìm các đoạn liên quan đến câu hỏi |
+| LLM | Tổng hợp thông tin và trả lời |
+
+Embedding mục đích chính là biểu diễn ý nghĩa của văn bản thành vector để máy tính có thể so sánh mức độ tương đồng ngữ nghĩa
+
+sql truyền thống tìm theo từ khóa (key), db vector tìm theo tương đồng ngữ nghĩa
+
+| Thuật ngữ | Hiểu đơn giản |
+| Chunking | Chia tài liệu lớn thành những đoạn nhỏ |
+| Embedding | Biến văn bản thành vector biểu diễn ngữ nghĩa |
+| Vector Database | Lưu trữ và tìm kiếm vector |
+| Retrieval | Tìm những đoạn tài liệu liên quan đến câu hỏi |
+| Generation | LLM sử dụng thông tin tìm được để tạo câu trả lời |
+
+| Thư viện | Công dụng |
+| `re` | Xử lý chuỗi bằng Regex |
+| `numpy` | Xử lý mảng số và vector |
+| `BM25Okapi` | Tìm kiếm theo từ khóa |
+| `TextEmbedding` | Chuyển văn bản thành vector |
+| `CHUNKS` | Lấy dữ liệu tài liệu đã chia nhỏ |
+
+
+Retrieval (Truy xuất): Tìm kiếm thông tin liên quan từ nguồn dữ liệu có sẵn.
+Augmented (Tăng cường): Bổ sung thông tin tìm được vào đầu vào của AI.
+Generation (Sinh câu trả lời): LLM dựa vào thông tin đó để tạo câu trả lời.
+
+- TOOLS: Cho LLM biết có những công cụ nào.
+- HAM: Cho chương trình biết phải chạy hàm Python nào.
+Đây chính là cơ chế Tool Calling bạn đã học ở Chương 3.
+TOOLS: Khai báo cho LLM biết có công cụ nào, dùng để làm gì, cần tham số gì.
+HAM: Chứa hàm Python thực sự thực thi công cụ đó.
+
+| Thành phần | Vai trò |
+| Router | Phân loại và điều hướng yêu cầu |
+| Agent | Quyết định sử dụng công cụ |
+| TOOLS | Khai báo công cụ cho LLM |
+| HAM | Ánh xạ tên công cụ với hàm Python |
+| RAG | Tìm kiếm thông tin trong tài liệu |
+| LLM | Tổng hợp kết quả thành câu trả lời |
+
+
+
+
+chưa xong: code chạy py -m chuong_4.router. flow chính sách
