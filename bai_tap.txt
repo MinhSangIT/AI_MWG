@@ -860,3 +860,128 @@ Nếu đạt tất cả điều kiện:
 Hệ thống kết hợp Router, Agent, kiểm tra bằng code và Human-in-the-loop để đảm bảo quá trình hoàn tiền an toàn. 
 Agent chỉ được sử dụng công cụ đọc dữ liệu, không tự ý thực hiện hoàn tiền. 
 Việc hoàn tiền chỉ được thực hiện sau khi nhân viên hoặc quản lý có thẩm quyền phê duyệt.
+
+chuong 5:
+
+bai 1
+
+trước
+Cách tìm      hit@1  hit@3
+Từ khóa        0.80   1.00
+Ngữ nghĩa      1.00   1.00
+Kết hợp        0.80   1.00
+
+Các câu sai ở top-1:
+  [Từ khóa] Mua về 5 ngày thấy máy lỗi có đổi được không? -> Bảo hành mở rộng (đúng: Đổi trả trong 7 ngày)
+  [Từ khóa] Đơn 6 triệu thì phí giao hàng là bao nhiêu? -> Hoàn tiền (đúng: Giao hàng)
+  [Kết hợp] Mua về 5 ngày thấy máy lỗi có đổi được không? -> Bảo hành mở rộng (đúng: Đổi trả trong 7 ngày)
+  [Kết hợp] Đơn 6 triệu thì phí giao hàng là bao nhiêu? -> Hoàn tiền (đúng: Giao hàng)
+
+sau
+    Cách tìm      hit@1  hit@3
+Từ khóa        0.29   0.86
+Ngữ nghĩa      0.57   1.00
+Kết hợp        0.43   1.00
+
+Các câu sai ở top-1:
+  [Từ khóa] Mua về 5 ngày thấy máy lỗi có đổi được không? -> Bảo hành mở rộng (đúng: Đổi trả trong 7 ngày)
+  [Từ khóa] Đơn 6 triệu thì phí giao hàng là bao nhiêu? -> Hoàn tiền (đúng: Giao hàng)
+  [Từ khóa] mình mua điện thoại k dc tặng gì cả -> Bảo hành mở rộng (đúng: Khiếu nại)
+  [Từ khóa] phí chuyển đổi bao nhiêu % -> Đổi trả trong 7 ngày (đúng: Trả góp)
+  [Từ khóa] applecare bao nhiêu -> Khiếu nại (đúng: Bảo hành mở rộng)
+  [Ngữ nghĩa] mình mua điện thoại k dc tặng gì cả -> Giao hàng (đúng: Khiếu nại)
+  [Ngữ nghĩa] applecare bao nhiêu -> Trả góp (đúng: Bảo hành mở rộng)
+  [Ngữ nghĩa] Tủ lạnh gì mà đá không dông -> Lắp đặt máy lạnh (đúng: Bảo hành tủ lạnh)
+  [Kết hợp] Mua về 5 ngày thấy máy lỗi có đổi được không? -> Bảo hành mở rộng (đúng: Đổi trả trong 7 ngày)
+  [Kết hợp] Đơn 6 triệu thì phí giao hàng là bao nhiêu? -> Hoàn tiền (đúng: Giao hàng)
+  [Kết hợp] phí chuyển đổi bao nhiêu % -> Hoàn tiền (đúng: Trả góp)
+  [Kết hợp] applecare bao nhiêu -> Trả góp (đúng: Bảo hành mở rộng)
+
+nhận xét: prompt chính sách không đầy đủ or chưa có qui định => tìm sai. sau khi phát hiện sai nên update lại chính sách. nên lấy hit@3 an toàn hơn 
+
+bai 2:
+Khách: Máy lạnh mua trả góp có được lắp đặt miễn phí không?
+Nguồn đã tìm: ['Lắp đặt máy lạnh', 'Bảo hành tủ lạnh', 'Bảo hành máy giặt']
+Trợ lý: Mình chưa có thông tin này. Bạn có muốn chuyển sang nhân viên hỗ trợ để được giải đáp chi tiết hơn không?
+Nguồn trích hợp lệ: False 
+
+Khách: Cửa hàng có bán điện thoại không?
+Nguồn đã tìm: ['Giao hàng', 'Bảo hành mở rộng', 'Lắp đặt máy lạnh']
+Trợ lý: Mình chưa có thông tin này. Bạn có muốn chuyển sang nhân viên hỗ trợ để được tư vấn chi tiết hơn không?
+Nguồn trích hợp lệ: False 
+
+Khách: Tủ lạnh nhà mình bị chảy nước, còn bảo hành không?
+Nguồn đã tìm: ['Bảo hành tủ lạnh', 'Lắp đặt máy lạnh', 'Bảo hành máy giặt']
+Trợ lý: Hi bạn, hiện tượng chảy nước thường do tắc ống xả nước đá hoặc lắp đặt sai, không thuộc lỗi nhà sản xuất nên không được bảo hành. Tuy nhiên, cửa hàng sẽ hỗ trợ kiểm tra miễn phí trong 12 tháng đầu mua hàng. [Bảo hành tủ lạnh]
+Nguồn trích hợp lệ: True 
+
+Khách: Tivi bị sọc màn hình thì xử lý thế nào?
+Nguồn đã tìm: ['Bảo hành tivi', 'Khiếu nại', 'Đổi trả trong 7 ngày']
+Trợ lý: Lỗi sọc màn hình là lỗi do nhà sản xuất, nên bạn có thể mang tivi đến trung tâm bảo hành để được sửa hoặc đổi mới miễn phí. [Bảo hành tivi]
+Nguồn trích hợp lệ: True 
+
+Khách: Lắp máy lạnh có mất phí không?
+Nguồn đã tìm: ['Lắp đặt máy lạnh', 'Bảo hành tủ lạnh', 'Bảo hành máy giặt']
+Trợ lý: Việc lắp đặt máy lạnh được miễn phí cho độ dài ống đồng lên tới 3 m; nếu vượt quá 3 m sẽ tính phí theo mét. [tài liệu: Lắp đặt máy lạnh]
+Nguồn trích hợp lệ: False 
+
+
+xét 2-3 câu: câu ngoài phạm vi được xử lý ra sao (từ chối hay bịa), và câu ghép có đủ cả hai ý không.
+
+nhận xét:
+câu ghép có đủ:  Máy lạnh mua trả góp có được lắp đặt miễn phí không?
+nguồn tìm đúng. llm không trả lời dc. 
+
+câu ngoài phạm vi: từ chối
+
+Lắp máy lạnh có mất phí không? trong câu tl có tài liệu => map key k khớp => Nguồn trích hợp lệ: False, tl thì đúng 
+
+bai 3:
+
+Tin 1: Tủ lạnh nhà mình đang bị chảy nước, còn bảo hành không shop?
+[router] nhãn: chinh_sach
+  [bước 1] gọi tra_chinh_sach({"cau_hoi":"Tủ lạnh nhà mình đang bị chảy nước, còn bảo hành không shop?"})
+Trợ lý: Tủ lạnh của bạn được bảo hành 24 tháng cho lỗi do nhà sản xuất; hiện tượng chảy nước thường do tắc ống xả hoặc lắp đặt sai, không thuộc lỗi nhà sản xuất, nhưng cửa hàng sẽ hỗ trợ kiểm tra miễn phí trong 12 tháng đầu. [Bảo hành tủ lạnh] 
+
+--------------------------------------------------
+Tin 2: Hoàn tiền mất bao lâu?
+[router] nhãn: chinh_sach
+  [bước 1] gọi tra_chinh_sach({"cau_hoi":"Hoàn tiền mất bao lâu?"})
+Trợ lý: Hoàn tiền thường mất **5‑7 ngày làm việc** sau khi yêu cầu được duyệt. [Hoàn tiền] 
+
+--------------------------------------------------
+Tin 3: Đơn DH001 giao tới đâu rồi?
+[router] nhãn: tra_don
+  [bước 1] gọi tra_don_hang({"ma_don":"DH001"})
+Trợ lý: Đơn DH001 hiện đang ở trạng thái **đang giao** và dự kiến sẽ đến vào ngày **28/11/2026**. 
+
+--------------------------------------------------
+Tin 4: Máy giặt giao trễ 3 ngày mà không ai báo, mình rất bực.
+[router] nhãn: khieu_nai
+Trợ lý: Chúng tôi rất tiếc vì sự bất tiện này. Bạn vui lòng cung cấp mã đơn hàng để chúng tôi kiểm tra và hỗ trợ nhanh chóng nhé. 
+
+--------------------------------------------------
+Tin 5: Tivi 55 inch còn hàng không?
+[router] nhãn: tu_van
+  [bước 1] gọi tra_ton_kho({"ten_san_pham":"tivi 55 inch"})
+Trợ lý: Tivi 55 inch còn 12 chiếc trong kho. Giá hiện tại là 14.990.000 VND. 
+
+--------------------------------------------------
+Tin 6: Đơn DH001 giao tới đâu rồi?
+[router] nhãn: tra_don
+  [bước 1] gọi tra_don_hang({"ma_don":"DH001"})
+Trợ lý: Đơn DH001 hiện đang ở trạng thái **đang giao** và dự kiến sẽ giao vào ngày **28/11/2026**. 
+
+nhận xét
+tin 1: chuẩn rồi
+tất cả đều đúng. lúc đầu có nhãn khieu_nai nên tin Máy giặt giao trễ 3 ngày mà không ai báo, mình rất bực không chạy chinh_sach
+ranh giới khi câu hỏi k giống mô tả nhãn khieu_nai hì chạy chinh_sach
+
+trac nghiem
+1b 2d 3a 4c 5b 6a 7 8c
+
+9 bm25 tìm 9 xác theo key. embedding theo ngữ nghĩa.
+tìm theo key bm25 nhanh hơn. 
+hybrid đưa về trung bình tránh bị lệch
+
+10 thêm hướng dẫn hoàn tiền cho llm biết ở SYSTEM_RAG. và chỉnh lại chính sách Hoàn tiền trong rag_data

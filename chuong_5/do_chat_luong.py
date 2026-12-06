@@ -1,5 +1,5 @@
-from rag_data import CHUNKS
-from tim_kiem import TimTuKhoa, TimNguNghia, TimKetHop
+from chuong_5.rag_data import CHUNKS
+from chuong_5.tim_kiem import TimTuKhoa, TimNguNghia, TimKetHop
 
 BO_CAU_HOI = [
     ("Tủ lạnh nhà mình bị chảy nước, còn bảo hành không?", "Bảo hành tủ lạnh"),

@@ -1,7 +1,7 @@
 import re
 from chuong_4.common import ask
-from rag_data import CHUNKS
-from tim_kiem import TimTuKhoa, TimNguNghia, TimKetHop
+from chuong_5.rag_data import CHUNKS
+from chuong_5.tim_kiem import TimTuKhoa, TimNguNghia, TimKetHop
 
 SYSTEM_RAG = """Bạn là nhân viên chăm sóc khách hàng của cửa hàng điện máy.
 
@@ -55,7 +55,7 @@ if __name__ == "__main__":
     nn = TimNguNghia(CHUNKS)
     kh = TimKetHop(tk, nn)
     for cau_hoi in [
-        "Tủ lạnh nhà mình bị chảy nước, còn bảo hành không?",
+        "Máy lạnh mua trả góp có được lắp đặt miễn phí không?",
         "Cửa hàng có bán điện thoại không?",
     ]:
         cau_tra_loi, nguon = tra_loi(cau_hoi, nn)

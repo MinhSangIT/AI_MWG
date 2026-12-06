@@ -63,15 +63,17 @@ def xu_ly(tin):
             {"role": "user", "content": tin},
         ]
         return chay_agent(messages, chon_tools(cau_hinh["tools"]))
-    if nhan == "khieu_nai":
-        # Thực tế: tạo phiếu cho nhân viên chăm sóc khách hàng. Ở đây chỉ mô phỏng.
-        return "Mình rất tiếc về trải nghiệm này. Mình sẽ chuyển ý kiến của bạn cho nhân viên chăm sóc khách hàng."
+    # if nhan == "khieu_nai":
+    #     # Thực tế: tạo phiếu cho nhân viên chăm sóc khách hàng. Ở đây chỉ mô phỏng.
+    #     return "Mình rất tiếc về trải nghiệm này. Mình sẽ chuyển ý kiến của bạn cho nhân viên chăm sóc khách hàng."
     return "Mình là trợ lý của cửa hàng điện máy, hỗ trợ về mua hàng và đơn hàng. Bạn cần mình giúp gì thêm không?"
 
 
 TIN_MAU = [
     "Mình cần mua tivi 55 inch cho phòng khách, khoảng 15 triệu, cần gấp trong tuần này.",
     "Tủ lạnh nhà mình đang bị chảy nước, còn bảo hành không shop?",
+    "Hoàn tiền mất bao lâu?",
+    "Đơn DH001 giao tới đâu rồi?",
     "Máy giặt giao trễ 3 ngày mà không ai báo, mình rất bực.",
     "Hôm nay trời đẹp quá nhỉ!",
     "Cho mình hỏi laptop cho dân thiết kế đồ họa, ngân sách thoải mái.",
