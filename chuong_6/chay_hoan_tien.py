@@ -3,6 +3,7 @@ from langgraph.types import Command
 from chuong_6.hoan_tien_graph import xay_graph
 from chuong_6.du_lieu_hoan_tien import NHAT_KY
 from common import THONG_KE
+from chuong_6.du_lieu_hoan_tien import DON_HANG_HOAN
 
 graph = xay_graph().compile(checkpointer=InMemorySaver())
 
@@ -16,6 +17,7 @@ def xu_ly(thread_id, khach_id, tin_nhan):
         yeu_cau = ket_qua["__interrupt__"][0].value
         print("  [CHỜ DUYỆT]", yeu_cau)
         tra_loi = input("  Duyệt? (y/n): ").strip().lower() == "y"
+        # DON_HANG_HOAN["DH004"]["trang_thai"] = "đã giao"
         ket_qua = graph.invoke(Command(resume=tra_loi), config)
     return ket_qua["ket_qua"]
 
@@ -34,7 +36,7 @@ if __name__ == "__main__":
     for thread_id, khach_id, tin in cac_ca:
         print("\nKhách", khach_id + ":", tin)
         print("Trợ lý:", xu_ly(thread_id, khach_id, tin))
-        print("  (tổng số lần gọi LLM đến giờ:", THONG_KE["so_lan_goi"], ")")
+        # print("  (tổng số lần gọi LLM đến giờ:", THONG_KE["so_lan_goi"], ")")
     print("\nNhật ký:")
     for dong in NHAT_KY:
         print(" ", dong)

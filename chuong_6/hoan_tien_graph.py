@@ -80,10 +80,28 @@ def kiem_tra(state):
             loi.append("đơn đã giao, cần nhân viên xử lý")
     return {"ma_don": ma_don, "loi": loi}
 
+def xac_nhan_tien(state):
+    ma_don = (state.get("ma_don") or "").strip().upper()
+    so_tien = state.get("so_tien")
+    don = DON_HANG_HOAN.get(ma_don)
+    if so_tien != don["gia_tri"]:
+        print(don["gia_tri"])
+        quyet_dinh = interrupt(
+            {
+                "cau_hoi": "so tien hoan: " + str(don["gia_tri"]) + "dung không?",
+                "ma_don": state["ma_don"],
+                "so_tien": state["so_tien"],
+                "ly_do": "so tien khac",
+            }
+        )
+
+    return {
+        "duyet_nhan_vien": quyet_dinh is True
+    }  # chỉ đúng True mới là duyệt, còn lại là từ chối
+
 
 # ---------- Bước 3: hai điểm dừng chờ người ----------
 def nhan_vien_duyet(state):
-    print(777)
     quyet_dinh = interrupt(
         {
             "cau_hoi": "Nhân viên có duyệt hoàn tiền không?",
@@ -93,9 +111,8 @@ def nhan_vien_duyet(state):
         }
     )
 
-    print(888)
     return {
-        "duyet_nhan_vien": quyet_dinh is True
+        "xac_nhan_tien": quyet_dinh is True
     }  # chỉ đúng True mới là duyệt, còn lại là từ chối
 
 
@@ -113,6 +130,21 @@ def quan_ly_duyet(state):
 # ---------- Bước 4: hành động có tác dụng phụ ----------
 def thuc_hien(state):
     don = DON_HANG_HOAN[state["ma_don"]]
+
+    if don["trang_thai"] == "đã giao":
+        don["da_hoan_tien"] = False
+        NHAT_KY.append(
+            {
+                "ma_don": state["ma_don"],
+                "so_tien": state["so_tien"],
+                "hanh_dong": "đổi trạng thái trong lúc chờ, cần nhân viên xử lý",
+            }
+        )
+        return {
+                "ket_qua": "Mình chưa thể xử lý yêu cầu hoàn tiền này và sẽ nhờ nhân viên hỗ trợ bạn."
+            }
+
+
     if not don["da_hoan_tien"]:  # idempotent: chạy lại không hoàn lần hai
         don["da_hoan_tien"] = True
         NHAT_KY.append(
@@ -150,13 +182,18 @@ def tu_choi(state):
 
 # ---------- Các hàm chọn node kế tiếp (conditional edge) ----------
 def sau_kiem_tra(state):
-    return "tu_choi" if state.get("loi") else "nhan_vien_duyet"
+    return "tu_choi" if state.get("loi") else "xac_nhan_tien"
 
         
 def sau_nhan_vien(state):
     if not state.get("duyet_nhan_vien"):
         return "tu_choi"
     return "quan_ly_duyet" if state["so_tien"] > NGUONG_QUAN_LY else "thuc_hien"
+
+def sau_xac_nhan_tien(state):
+    if not state.get("xac_nhan_tien"):
+        return "tu_choi"
+    return "nhan_vien_duyet"
 
 
 def sau_quan_ly(state):
@@ -171,9 +208,11 @@ def xay_graph():
     b.add_node("quan_ly_duyet", quan_ly_duyet)
     b.add_node("thuc_hien", thuc_hien)
     b.add_node("tu_choi", tu_choi)
+    b.add_node("xac_nhan_tien", xac_nhan_tien)
     b.add_edge(START, "phan_tich")
     b.add_edge("phan_tich", "kiem_tra")
     b.add_conditional_edges("kiem_tra", sau_kiem_tra)
+    b.add_conditional_edges("xac_nhan_tien", sau_xac_nhan_tien)    
     b.add_conditional_edges("nhan_vien_duyet", sau_nhan_vien)
     b.add_conditional_edges("quan_ly_duyet", sau_quan_ly)
     b.add_edge("thuc_hien", END)

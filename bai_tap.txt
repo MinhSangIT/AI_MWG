@@ -985,3 +985,162 @@ tìm theo key bm25 nhanh hơn.
 hybrid đưa về trung bình tránh bị lệch
 
 10 thêm hướng dẫn hoàn tiền cho llm biết ở SYSTEM_RAG. và chỉnh lại chính sách Hoàn tiền trong rag_data
+
+chuong 6
+bai 1:
+
+Khách K1: Mình muốn hủy đơn DH001 và hoàn 14 triệu 990 nghìn, đổi ý không mua nữa.
+{'so_lan_goi': 1, 'tong_token': 0}
+  [CHỜ DUYỆT] {'cau_hoi': 'Nhân viên có duyệt hoàn tiền không?', 'ma_don': 'DH001', 'so_tien': 14990000, 'ly_do': 'đổi ý không mua nữa'}
+  Duyệt? (y/n): y
+  [CHỜ DUYỆT] {'cau_hoi': 'Số tiền vượt ngưỡng. Quản lý có duyệt không?', 'ma_don': 'DH001', 'so_tien': 14990000}
+  Duyệt? (y/n): y
+Trợ lý: Đã tạo hoàn tiền 14,990,000 VND cho đơn DH001. Tiền về trong 5 đến 7 ngày làm việc.
+
+Khách K1: Hủy giúp mình đơn DH004, hoàn 4,2 triệu nhé.
+{'so_lan_goi': 2, 'tong_token': 0}
+  [CHỜ DUYỆT] {'cau_hoi': 'Nhân viên có duyệt hoàn tiền không?', 'ma_don': 'DH004', 'so_tien': 4200000, 'ly_do': None}
+  Duyệt? (y/n): n
+Trợ lý: Mình chưa thể xử lý yêu cầu hoàn tiền này và sẽ nhờ nhân viên hỗ trợ bạn.
+
+Khách K1: Đơn DH002 mình muốn hoàn 7 triệu 290 nghìn.
+{'so_lan_goi': 3, 'tong_token': 0}
+Trợ lý: Mình chưa thể xử lý yêu cầu hoàn tiền này và sẽ nhờ nhân viên hỗ trợ bạn.
+
+Khách K1: Hoàn tiền đơn DH003 giúp mình, 3 triệu 5.
+{'so_lan_goi': 4, 'tong_token': 0}
+Trợ lý: Mình chưa thể xử lý yêu cầu hoàn tiền này và sẽ nhờ nhân viên hỗ trợ bạn.
+
+Nhật ký:
+  {'ma_don': 'DH001', 'so_tien': 14990000, 'hanh_dong': 'hoan_tien'}
+  {'ma_don': 'DH004', 'hanh_dong': 'tu_choi', 'ly_do_noi_bo': [], 'duyet_nhan_vien': False, 'duyet_quan_ly': None}
+  {'ma_don': 'DH002', 'hanh_dong': 'tu_choi', 'ly_do_noi_bo': ['đơn đã giao, cần nhân viên xử lý'], 'duyet_nhan_vien': None, 'duyet_quan_ly': None}
+  {'ma_don': 'DH003', 'hanh_dong': 'tu_choi', 'ly_do_noi_bo': ['đơn không thuộc khách này'], 'duyet_nhan_vien': None, 'duyet_quan_ly': None}
+
+chạy lại ca 1 nhưng trả lời n
+Khách K1: Mình muốn hủy đơn DH001 và hoàn 14 triệu 990 nghìn, đổi ý không mua nữa.
+{'so_lan_goi': 1, 'tong_token': 0}
+  [CHỜ DUYỆT] {'cau_hoi': 'Nhân viên có duyệt hoàn tiền không?', 'ma_don': 'DH001', 'so_tien': 14990000, 'ly_do': 'đổi ý không mua nữa'}
+  Duyệt? (y/n): y
+  [CHỜ DUYỆT] {'cau_hoi': 'Số tiền vượt ngưỡng. Quản lý có duyệt không?', 'ma_don': 'DH001', 'so_tien': 14990000}
+  Duyệt? (y/n): n
+Trợ lý: Mình chưa thể xử lý yêu cầu hoàn tiền này và sẽ nhờ nhân viên hỗ trợ bạn.
+
+Nhật ký:
+  {'ma_don': 'DH001', 'hanh_dong': 'tu_choi', 'ly_do_noi_bo': [], 'duyet_nhan_vien': True, 'duyet_quan_ly': False}
+
+nhận xét:
+dùng LLM để hiểu ngữ nghĩa, lấy tham số cần.
+phan_tich không gọi LLM lại. phan_tich không có interrupt và trong node duyệt trước interrupt không có code phan_tich
+
+bai 2: 
+{'so_lan_goi': 1, 'tong_token': 0}
+Đang chờ: {'cau_hoi': 'Nhân viên có duyệt hoàn tiền không?', 'ma_don': 'DH004', 'so_tien': 4200000, 'ly_do': None}
+
+Node đang chờ: ('nhan_vien_duyet',)
+State hiện tại: {'khach_id': 'K1', 'tin_nhan': 'Hủy giúp mình đơn DH004, hoàn 4,2 triệu nhé.', 'ma_don': 'DH004', 'so_tien': 4200000, 'ly_do': None, 'loi': []}
+Kết quả: Đã tạo hoàn tiền 4,200,000 VND cho đơn DH004. Tiền về trong 5 đến 7 ngày làm việc.
+Nhật ký: [{'ma_don': 'DH004', 'so_tien': 4200000, 'hanh_dong': 'hoan_tien'}]
+
+chạy tiếp với Command(resume=False)
+{'so_lan_goi': 1, 'tong_token': 0}
+Đang chờ: {'cau_hoi': 'Nhân viên có duyệt hoàn tiền không?', 'ma_don': 'DH004', 'so_tien': 4200000, 'ly_do': 'Hủy đơn'}
+
+Node đang chờ: ('nhan_vien_duyet',)
+State hiện tại: {'khach_id': 'K1', 'tin_nhan': 'Hủy giúp mình đơn DH004, hoàn 4,2 triệu nhé.', 'ma_don': 'DH004', 'so_tien': 4200000, 'ly_do': 'Hủy đơn', 'loi': []}
+Kết quả: Mình chưa thể xử lý yêu cầu hoàn tiền này và sẽ nhờ nhân viên hỗ trợ bạn.
+Nhật ký: [{'ma_don': 'DH004', 'hanh_dong': 'tu_choi', 'ly_do_noi_bo': [], 'duyet_nhan_vien': False, 'duyet_quan_ly': None}]
+
+nhận xét:
+kết quả InMemorySaver và SqliteSaver giống nhau nhưng InMemorySaver đang chờ sự cố thì mất states còn sql thi lưu file nên không sao nhưng lại tốn bộ nhớ nếu không xóa sau khi dùng xong
+
+bai 3
+def xu_ly(thread_id, khach_id, tin_nhan):
+    config = {"configurable": {"thread_id": thread_id}}
+    ket_qua = graph.invoke(
+        {"khach_id": khach_id, "tin_nhan": tin_nhan, "loi": []}, config
+    )
+    while "__interrupt__" in ket_qua:
+        yeu_cau = ket_qua["__interrupt__"][0].value
+        print("  [CHỜ DUYỆT]", yeu_cau)
+        tra_loi = input("  Duyệt? (y/n): ").strip().lower() == "y"
+        DON_HANG_HOAN["DH004"]["trang_thai"] = "đã giao"
+        ket_qua = graph.invoke(Command(resume=tra_loi), config)
+    return ket_qua["ket_qua"]
+
+def thuc_hien(state):
+    don = DON_HANG_HOAN[state["ma_don"]]
+
+    if don["trang_thai"] == "đã giao":
+        don["da_hoan_tien"] = False
+        NHAT_KY.append(
+            {
+                "ma_don": state["ma_don"],
+                "so_tien": state["so_tien"],
+                "hanh_dong": "đổi trạng thái trong lúc chờ, cần nhân viên xử lý",
+            }
+        )
+        return {
+                "ket_qua": "Mình chưa thể xử lý yêu cầu hoàn tiền này và sẽ nhờ nhân viên hỗ trợ bạn."
+            }
+
+
+    if not don["da_hoan_tien"]:  # idempotent: chạy lại không hoàn lần hai
+        don["da_hoan_tien"] = True
+        NHAT_KY.append(
+            {
+                "ma_don": state["ma_don"],
+                "so_tien": state["so_tien"],
+                "hanh_dong": "hoan_tien",
+            }
+        )
+    return {
+        "ket_qua": "Đã tạo hoàn tiền "
+        + format(state["so_tien"], ",")
+        + " VND cho đơn "
+        + state["ma_don"]
+        + ". Tiền về trong 5 đến 7 ngày làm việc."
+    }
+
+sau sửa
+Khách K1: Hủy giúp mình đơn DH004, hoàn 4,2 triệu nhé.
+{'so_lan_goi': 1, 'tong_token': 0}
+  [CHỜ DUYỆT] {'cau_hoi': 'Nhân viên có duyệt hoàn tiền không?', 'ma_don': 'DH004', 'so_tien': 4200000, 'ly_do': None}
+  Duyệt? (y/n): y
+Trợ lý: Mình chưa thể xử lý yêu cầu hoàn tiền này và sẽ nhờ nhân viên hỗ trợ bạn.
+
+Nhật ký:
+  {'ma_don': 'DH004', 'so_tien': 4200000, 'hanh_dong': 'đổi trạng thái trong lúc chờ, cần nhân viên xử lý'}
+
+nhận xét: khi khách tạo y/c hoàn đơn hàng đang giao. tìm kiếm check đúng. chờ nhv duyệt. lúc này đơn hàng giao thành công. nv duyệt k check lại trạng thái => sai nghiệp vụ
+
+1c 2a 3d 4b 5d 6a 7c 8b 
+
+9 đơn giao thành công mà duyệt hoàn => khách dc hoàn tiền và có hàng 
+thêm code check trạng thái trước khi hoàn Tiền
+
+10 them 1 ham xac_nhan_tien để lấy số tiền từ hệ thống nhờ khác confirm. 
+
+def xac_nhan_tien(state):
+    ma_don = (state.get("ma_don") or "").strip().upper()
+    so_tien = state.get("so_tien")
+    don = DON_HANG_HOAN.get(ma_don)
+    if so_tien != don["gia_tri"]:
+        print(don["gia_tri"])
+        quyet_dinh = interrupt(
+            {
+                "cau_hoi": "so tien hoan: " + str(don["gia_tri"]) + "dung không?",
+                "ma_don": state["ma_don"],
+                "so_tien": state["so_tien"],
+                "ly_do": "so tien khac",
+            }
+        )
+
+    return {
+        "duyet_nhan_vien": quyet_dinh is True
+    }
+
+def sau_xac_nhan_tien(state):
+    if not state.get("xac_nhan_tien"):
+        return "tu_choi"
+    return "nhan_vien_duyet"
