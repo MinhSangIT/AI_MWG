@@ -1,6 +1,6 @@
 import json
 
-from chuong_4.common import ask
+from common import ask
 from chuong_4.tools_dien_may import HAM, TOOLS
 
 SYSTEM = """Bạn là nhân viên tư vấn của cửa hàng điện máy.

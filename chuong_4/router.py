@@ -1,4 +1,4 @@
-from chuong_4.common import ask
+from common import ask
 from chuong_4.agent_v2 import chay_agent
 from chuong_4.tools_dien_may import TOOLS
 import chuong_5.rag_tool

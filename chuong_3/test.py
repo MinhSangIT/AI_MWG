@@ -1,5 +1,5 @@
 
-from chuong_4.common import ask
+from common import ask
 
 SYSTEM = """Bạn là nhân viên tư vấn của cửa hàng điện máy.
 Dùng công cụ để tra tồn kho, giá và đơn hàng, đừng đoán.

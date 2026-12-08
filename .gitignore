@@ -3,3 +3,4 @@
 __pycache__/
 *.pyc
 /API_key.txt
+/hoan_tien.db

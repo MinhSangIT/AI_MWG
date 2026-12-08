@@ -1,5 +1,5 @@
 import re
-from chuong_4.common import ask
+from common import ask
 from chuong_5.rag_data import CHUNKS
 from chuong_5.tim_kiem import TimTuKhoa, TimNguNghia, TimKetHop
 

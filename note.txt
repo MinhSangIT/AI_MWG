@@ -54,6 +54,9 @@ HAM: Chứa hàm Python thực sự thực thi công cụ đó.
 | RAG | Tìm kiếm thông tin trong tài liệu |
 | LLM | Tổng hợp kết quả thành câu trả lời |
 
+Chương 4 dạy bạn xây dựng Agent/Workflow, 
+chương 5 dạy Agent tìm kiếm tri thức, 
+chương 6 dạy cách xây dựng Workflow có trạng thái, có thể dừng, chờ người và tiếp tục sau đó
 
 
 
