@@ -14,8 +14,8 @@ def ask(messages, model=None, **kwargs):
             resp = client.chat.completions.create(
                 model=model or MODEL, messages=messages, **kwargs
             )
-            # THONG_KE["so_lan_goi"] += 1
-            # THONG_KE["tong_token"] += resp.usage.total_tokens
+            THONG_KE["so_lan_goi"] += 1
+            THONG_KE["tong_token"] += resp.usage.total_tokens
             # print(THONG_KE)
             return resp
         except RateLimitError:

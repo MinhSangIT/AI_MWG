@@ -4,3 +4,5 @@ __pycache__/
 *.pyc
 /API_key.txt
 /hoan_tien.db
+/AI_pic.png
+/bo_nho.db
