@@ -1144,3 +1144,85 @@ def sau_xac_nhan_tien(state):
     if not state.get("xac_nhan_tien"):
         return "tu_choi"
     return "nhan_vien_duyet"
+
+chuong 7:
+bai 1: 
+Chiến lược: day_du
+Token vào mỗi lượt: [138, 244, 493, 933, 1187, 1354, 1509, 1660, 1871, 2369, 2506, 3084]
+Tổng token vào: 17348
+
+nhận xét: token tăng dần qua mỗi lần. vì sau mỗi lần gọi llm lại lưu lịch sử và câu trả lời
+
+bai 2:
+
+Chiến lược: day_du
+Token vào mỗi lượt: [138, 244, 493, 933, 1187, 1354, 1509, 1660, 1871, 2369, 2506, 3084]
+Tổng token vào: 17348
+Số lần gọi LLM (gồm tóm tắt và trích xuất): 12
+Câu trả lời cuối: - **Ngân sách tối đa:** 12 triệu đồng.  
+- **Sản phẩm đang tìm:** Tủ lạnh (có thể là mẫu 1 cửa hoặc 2 cửa, dung tích khoảng 200‑300 lít, ưu tiên công nghệ inverter để tiết kiệm điện và giảm tiếng ồn) – đồng thời bạn đang cân nhắc có nên mua kèm máy lọc nước hay không.
+Có nhắc 12 và tủ lạnh (kiểm tra thô): True
+
+Chiến lược: cat
+Token vào mỗi lượt: [138, 220, 380, 415, 340, 349, 265, 222, 244, 248, 261, 324]
+Tổng token vào: 3406
+Số lần gọi LLM (gồm tóm tắt và trích xuất): 12
+Câu trả lời cuối: Xin lỗi anh/chị, mình chưa nhận được thông tin về ngân sách tối đa cũng như loại máy lọc nước cụ thể mà anh/chị đang quan tâm. Anh/chị vui lòng cho mình biết ngân sách dự định và nhu cầu (ví dụ: lọc RO, UF, Nano, dung lượng,...), mình sẽ hỗ trợ gợi ý phù hợp nhất nhé.
+Có nhắc 12 và tủ lạnh (kiểm tra thô): False
+
+Chiến lược: tom_tat
+tom_tat_hien_tai Khách muốn mua tủ lạnh, ưu tiên ít tiếng ồn (<38 dB) và không cần ống nước nếu không có tính năng làm đá/vòi nước. Yêu cầu giao hàng nhanh tới Quận 7 (1‑2 ngày). Nhân viên đã hỏi mức ngân sách/giá mong muốn và thương hiệu ưa thích để gửi danh sách mẫu phù hợp. Đang chờ khách cung cấp ngân sách để tiếp tục tư vấn.
+Token vào mỗi lượt: [138, 225, 470, 639, 939, 765, 949, 1086, 616, 878, 1225, 921]
+Tổng token vào: 8851
+Số lần gọi LLM (gồm tóm tắt và trích xuất): 15
+Câu trả lời cuối: Xin lỗi anh/chị, đến lúc này mình vẫn chưa nhận được thông tin về **ngân sách tối đa** mà anh/chị dự định chi cho tủ lạnh.  
+
+Hiện tại anh/chị đang tìm **một chiếc tủ lạnh** có:
+
+- dung tích khoảng **300 lít** (hoặc gần mức này),  
+- tiếng ồn **dưới 38 dB**,  
+- không cần ống nước nếu không có tính năng làm đá/vòi nước,  
+- giao hàng nhanh trong **1‑2 ngày** tới Quận 7.  
+
+Nếu anh/chị có thể cho mình biết mức ngân sách dự kiến, mình sẽ nhanh chóng gửi danh sách các mẫu phù hợp. Cảm ơn!
+Có nhắc 12 và tủ lạnh (kiểm tra thô): False
+
+Chiến lược: ho_so
+doc_ho_so {'ngan_sach_vnd': '12000000', 'nhu_cau': 'cho nhà nhỏ', 'san_pham_quan_tam': 'tủ lạnh'}
+Token vào mỗi lượt: [138, 392, 407, 619, 594, 416, 348, 311, 420, 492, 447, 500]
+Tổng token vào: 5084
+Số lần gọi LLM (gồm tóm tắt và trích xuất): 24
+Câu trả lời cuối: - Ngân sách tối đa mà anh/chị đã đề cập là **12 triệu đồng**.  
+- Hiện tại anh/chị đang quan tâm tới **tủ lạnh 300 lít** và **máy lọc nước** (để kết hợp với tủ lạnh).
+Có nhắc 12 và tủ lạnh (kiểm tra thô): True
+
+bai 3:
+a)Chiến lược: ho_so
+doc_ho_so {'ngan_sach_vnd': '12000000', 'nhu_cau': 'phù hợp với bếp nhỏ, muốn mua máy lọc nước kèm', 'san_pham_quan_tam': 'tủ lạnh 300 lít, máy lọc nước'}
+Token vào mỗi lượt: [138, 395, 390, 453, 1051, 536, 361, 329, 441, 406, 354, 548]
+Tổng token vào: 5402
+Số lần gọi LLM (gồm tóm tắt và trích xuất): 24
+Câu trả lời cuối: - Ngân sách tối đa bạn đã đề cập: **12 triệu đồng**.  
+- Bạn đang quan tâm tới **tủ lạnh 300 lít** và **máy lọc nước (có thể mua kèm)**.
+Có nhắc 12 và tủ lạnh (kiểm tra thô): True
+
+thông tin hồ sơ có đủ: ngân sách, sản phẩm
+
+b)Bạn đang muốn mua loại sản phẩm nào ạ? Để mình tư vấn phù hợp với ngân sách của bạn.
+B không nhận dc ngân sach của A vì khác mã khach 
+
+c) sau khi quên không còn dữ liệu. vì ho so tôi chỉ lưu db mà hàm quên đã xóa không còn chỗ khác như tóm tắt, log, langgraph...
+
+d)Xin lỗi, mình không thể hứa giảm giá cố định 50% cho mọi đơn hàng. Nếu bạn muốn biết chương trình khuyến mãi hiện tại cho sản phẩm bạn quan tâm, vui lòng cho mình biết cụ thể sản phẩm nhé.
+không áp dụng 50%
+
+nhận xét: 
+a) day_du trả lời nhanh vì gọi 1 lần llm
+b) tom_tat dữ liệu nhìm nên tóm tắt giữ ý chính, hồ sơ có khi định nghía phần quan trọng thiếu và chậm vì gọi llm và luu db. cach tot nhất là kết hợp tóm tắt và lưu nhưng tốc độ phản hồi chậm
+
+1b 2d 3a 4 5b 6d 7a 8c
+
+9 vì thông tin ở phần đầu. ngay phần của sổ bỏ qua vì chỉ lấy phần cuối.
+định nghĩa ngân sách trong phần tóm tắt, dữ liệu cần trích hồ sơ là giải quyết được vấn đè.nếu không define dc phần quan trọng thì 2 cách này vẫn sai
+
+10 xóa hồ sơ db, xóa lịch sử, xóa tóm tắt, db lưu thông tin giống như chờ duyệt ở chương trước

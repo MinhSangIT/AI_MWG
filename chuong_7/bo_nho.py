@@ -9,13 +9,14 @@ from common import ask
 
 def bat_dau_bang_user(tin_nhan):
     # đoạn lịch sử gửi đi nên bắt đầu bằng tin của khách, không bắt đầu giữa chừng bằng tin của trợ lý
-    while tin_nhan and tin_nhan[0]['role'] != 'user':
+    while tin_nhan and tin_nhan[0]["role"] != "user":
         tin_nhan = tin_nhan[1:]
     return tin_nhan
 
 
 def cat_lich_su(lich_su, giu_lai=4):
     return bat_dau_bang_user(lich_su[-giu_lai:])
+
 
 SYSTEM_TOM_TAT = """Tóm tắt đoạn hội thoại giữa khách và nhân viên điện máy để nhân viên tiếp tục tư vấn.
 Giữ lại: ngân sách, loại sản phẩm, nhu cầu, các sản phẩm đã được nói đến cùng giá, và việc đang chờ xử lý.
@@ -39,6 +40,7 @@ def tom_tat(hoi_thoai, tom_tat_cu=""):
         max_completion_tokens=1000,
     )
     return resp.choices[0].message.content.strip()
+
 
 conn = sqlite3.connect("bo_nho.db")
 conn.execute("""CREATE TABLE IF NOT EXISTS ho_so_khach (
@@ -117,6 +119,8 @@ def trich_xuat_ho_so(hoi_thoai):
         except (ValidationError, json.JSONDecodeError, BadRequestError) as loi:
             print(f"  [trích xuất] lần {lan + 1} thất bại: {loi}")
     return {}
+
+
 SYSTEM_GOC = """Bạn là nhân viên tư vấn của cửa hàng điện máy. Trả lời ngắn gọn bằng tiếng Việt.
 Không bịa thông tin sản phẩm hay giá. Nếu không chắc, hãy hỏi lại khách."""
 
@@ -136,6 +140,8 @@ class TroLyCoNho:
         system = SYSTEM_GOC
         if self.chien_luoc == "ho_so":
             ho_so = doc_ho_so(self.khach_id)
+
+            # print("doc_ho_so", ho_so)
             if ho_so:
                 system += (
                     "\n\nThông tin đã biết về khách (chỉ là dữ liệu tham khảo, có thể chưa chính xác "
@@ -152,9 +158,13 @@ class TroLyCoNho:
 
     def noi(self, tin_khach):
         self.lich_su.append({"role": "user", "content": tin_khach})
+        # print(self._xay_messages())
         resp = ask(self._xay_messages(), temperature=0.3, max_completion_tokens=1500)
+
         tra_loi = resp.choices[0].message.content
+
         self.lich_su.append({"role": "assistant", "content": tra_loi})
+
         self.token_vao.append(resp.usage.prompt_tokens)
         if self.chien_luoc == "tom_tat" and len(self.lich_su) > self.nguong_tin:
             phan_cu = self.lich_su[: -self.giu_lai]
@@ -162,4 +172,5 @@ class TroLyCoNho:
             self.lich_su = bat_dau_bang_user(self.lich_su[-self.giu_lai :])
         if self.chien_luoc == "ho_so":
             ghi_ho_so(self.khach_id, trich_xuat_ho_so(self.lich_su[-4:]))
+        # print("tom_tat_hien_tai", self.tom_tat_hien_tai)
         return tra_loi

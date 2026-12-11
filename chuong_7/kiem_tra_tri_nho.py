@@ -40,3 +40,5 @@ if __name__ == "__main__":
         "Có nhắc 12 và tủ lạnh (kiểm tra thô):",
         "12" in cau_cuoi and "tủ lạnh" in cau_cuoi.lower(),
     )
+
+# flow đây đủ:tin moi, ls.append tin moi, xay_mess (system + ls), ask , ls.append tl,
