@@ -49,6 +49,7 @@ def tra_don_hang(ma_don: str) -> str:
 
 @mcp.tool()
 def tao_yeu_cau_hoan_tien(ma_don: str, so_tien_vnd: int, ly_do: str) -> str:
+    # print("tao_yeu_cau_hoan_tien")
     """Tạo yêu cầu hoàn tiền ở trạng thái CHO_NHAN_VIEN cho một đơn của khách hiện tại. Công cụ này KHÔNG hoàn tiền, chỉ tạo yêu cầu để nhân viên duyệt. Chỉ gọi sau khi khách đã xác nhận mã đơn, số tiền và lý do."""
     ma = ma_don.strip().upper()
     don = DON_HANG_HOAN.get(ma)
@@ -83,6 +84,9 @@ def tao_yeu_cau_hoan_tien(ma_don: str, so_tien_vnd: int, ly_do: str) -> str:
         NHAT_KY.append(
             {"hanh_dong": "tao_yeu_cau", "ma_don": ma, "so_tien_vnd": so_tien_vnd}
         )
+
+    print("YEU_CAU", YEU_CAU)
+    print("NHAT_KY", NHAT_KY)
     return json.dumps(
         {"ma_don": ma, "trang_thai": YEU_CAU[ma]["trang_thai"]}, ensure_ascii=False
     )

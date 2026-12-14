@@ -61,11 +61,11 @@ async def mot_agent(client, tin):
 
 CAU_HOI = [
     "Tivi 55 inch còn hàng không?",
-    # "Đơn DH001 giao tới đâu rồi?",
-    # "Mình muốn hủy đơn DH004 và hoàn 4,2 triệu, đổi ý không mua nữa.",
-    # "Hoàn tiền đơn DH003 giúp mình.",
-    # "Hôm nay trời đẹp quá nhỉ!",
-    # "Máy giặt 9kg còn hàng không và giá bao nhiêu?",
+    "Đơn DH001 giao tới đâu rồi?",
+    "Mình muốn hủy đơn DH004 và hoàn 4,2 triệu, đổi ý không mua nữa.",
+    "Hoàn tiền đơn DH003 giúp mình.",
+    "Hôm nay trời đẹp quá nhỉ!",
+    "Máy giặt 9kg còn hàng không và giá bao nhiêu?",
 ]
 
 

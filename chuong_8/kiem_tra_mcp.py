@@ -40,7 +40,7 @@ async def main():
         )
         print("******************")
         in_ket_qua(
-            "đơn của mình", await client.call_tool("tra_don_hang", {"ma_don": "DH004"})
+            "đơn của mình", await client.call_tool("tra_don_hang", {"ma_don": "DH0045"})
         )
         print("******************")
         in_ket_qua("công cụ không tồn tại", await client.call_tool("xoa_tat_ca", {}))
@@ -48,7 +48,7 @@ async def main():
         try:
             in_ket_qua(
                 "sai kiểu tham số",
-                await client.call_tool("tra_ton_kho", {"ten_san_pham": 123}),
+                await client.call_tool("tra_ton_kho", {"ten_san_pham": "123"}),
             )
         except Exception as loi:
             print("sai kiểu tham số: ném ngoại lệ ->", type(loi).__name__, loi)

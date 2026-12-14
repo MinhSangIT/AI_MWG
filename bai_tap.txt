@@ -1226,3 +1226,217 @@ b) tom_tat dữ liệu nhìm nên tóm tắt giữ ý chính, hồ sơ có khi �
 định nghĩa ngân sách trong phần tóm tắt, dữ liệu cần trích hồ sơ là giải quyết được vấn đè.nếu không define dc phần quan trọng thì 2 cách này vẫn sai
 
 10 xóa hồ sơ db, xóa lịch sử, xóa tóm tắt, db lưu thông tin giống như chờ duyệt ở chương trước
+
+chuong 8:
+bai 1:
+trong tiến trình
+CÔNG CỤ: tra_ton_kho | Tra số lượng tồn kho và giá (VND) của một sản phẩm theo tên. Dùng khi khách hỏi còn hàng không hoặc giá bao nhiêu.
+   schema: {'type': 'object', 'properties': {'ten_san_pham': {'title': 'Ten San Pham', 'type': 'string'}}, 'required': ['ten_san_pham'], 'title': 'tra_ton_khoArguments'}
+CÔNG CỤ: tra_don_hang | Tra trạng thái và giá trị của một đơn hàng thuộc về khách hiện tại. Dùng khi khách hỏi đơn hàng đang ở đâu.
+   schema: {'type': 'object', 'properties': {'ma_don': {'title': 'Ma Don', 'type': 'string'}}, 'required': ['ma_don'], 'title': 'tra_don_hangArguments'}
+CÔNG CỤ: tao_yeu_cau_hoan_tien | Tạo yêu cầu hoàn tiền ở trạng thái CHO_NHAN_VIEN cho một đơn của khách hiện tại. Công cụ này KHÔNG hoàn tiền, chỉ tạo yêu cầu để nhân viên duyệt. Chỉ gọi sau khi khách đã xác nhận mã đơn, số tiền và lý do.
+   schema: {'type': 'object', 'properties': {'ma_don': {'title': 'Ma Don', 'type': 'string'}, 'so_tien_vnd': {'title': 'So Tien Vnd', 'type': 'integer'}, 'ly_do': {'title': 'Ly Do', 'type': 'string'}}, 'required': ['ma_don', 'so_tien_vnd', 'ly_do'], 'title': 'tao_yeu_cau_hoan_tienArguments'}
+******************
+tồn kho: is_error=False -> {"ten_san_pham": "tivi 55 inch", "so_luong": 12, "gia_vnd": 14990000}
+******************
+[12/13/26 18:17:40] INFO     Tool 'tra_ton_kho' failed: 'Error executing tool tra_ton_kho: Không tìm thấy sản phẩm: điện thoại X'  server.py:453
+sản phẩm không có: is_error=True -> Error executing tool tra_ton_kho: Không tìm thấy sản phẩm: điện thoại X
+******************
+                    INFO     Tool 'tra_don_hang' failed: 'Error executing tool tra_don_hang: Không tìm thấy đơn hàng.'             server.py:453
+đơn của người khác: is_error=True -> Error executing tool tra_don_hang: Không tìm thấy đơn hàng.
+******************
+đơn của mình: is_error=False -> {"ma_don": "DH004", "trang_thai": "chờ giao", "gia_tri": 4200000}
+******************
+                    INFO     Tool 'xoa_tat_ca' failed: 'Unknown tool: xoa_tat_ca'                                                  server.py:453
+công cụ không tồn tại: is_error=True -> Unknown tool: xoa_tat_ca
+******************
+                    INFO     Tool 'tra_ton_kho' failed: 'Error executing tool tra_ton_kho: Không tìm thấy sản phẩm: 123'           server.py:453
+sai kiểu tham số: is_error=True -> Error executing tool tra_ton_kho: Không tìm thấy sản phẩm: 123
+
+hai terminal
+CÔNG CỤ: tra_ton_kho | Tra số lượng tồn kho và giá (VND) của một sản phẩm theo tên. Dùng khi khách hỏi còn hàng không hoặc giá bao nhiêu.
+   schema: {'type': 'object', 'properties': {'ten_san_pham': {'title': 'Ten San Pham', 'type': 'string'}}, 'required': ['ten_san_pham'], 'title': 'tra_ton_khoArguments'}
+CÔNG CỤ: tra_don_hang | Tra trạng thái và giá trị của một đơn hàng thuộc về khách hiện tại. Dùng khi khách hỏi đơn hàng đang ở đâu.
+   schema: {'type': 'object', 'properties': {'ma_don': {'title': 'Ma Don', 'type': 'string'}}, 'required': ['ma_don'], 'title': 'tra_don_hangArguments'}
+CÔNG CỤ: tao_yeu_cau_hoan_tien | Tạo yêu cầu hoàn tiền ở trạng thái CHO_NHAN_VIEN cho một đơn của khách hiện tại. Công cụ này KHÔNG hoàn tiền, chỉ tạo yêu cầu để nhân viên duyệt. Chỉ gọi sau khi khách đã xác nhận mã đơn, số tiền và lý do.
+   schema: {'type': 'object', 'properties': {'ma_don': {'title': 'Ma Don', 'type': 'string'}, 'so_tien_vnd': {'title': 'So Tien Vnd', 'type': 'integer'}, 'ly_do': {'title': 'Ly Do', 'type': 'string'}}, 'required': ['ma_don', 'so_tien_vnd', 'ly_do'], 'title': 'tao_yeu_cau_hoan_tienArguments'}
+******************
+tồn kho: is_error=False -> {"ten_san_pham": "tivi 55 inch", "so_luong": 12, "gia_vnd": 14990000}
+******************
+[12/13/26 18:17:05] INFO     Tool 'tra_ton_kho' failed: 'Error executing tool tra_ton_kho: Không tìm thấy sản phẩm: điện thoại X'  server.py:453
+sản phẩm không có: is_error=True -> Error executing tool tra_ton_kho: Không tìm thấy sản phẩm: điện thoại X
+******************
+                    INFO     Tool 'tra_don_hang' failed: 'Error executing tool tra_don_hang: Không tìm thấy đơn hàng.'             server.py:453
+đơn của người khác: is_error=True -> Error executing tool tra_don_hang: Không tìm thấy đơn hàng.
+******************
+đơn của mình: is_error=False -> {"ma_don": "DH004", "trang_thai": "chờ giao", "gia_tri": 4200000}
+******************
+                    INFO     Tool 'xoa_tat_ca' failed: 'Unknown tool: xoa_tat_ca'                                                  server.py:453
+công cụ không tồn tại: is_error=True -> Unknown tool: xoa_tat_ca
+******************
+                    INFO     Tool 'tra_ton_kho' failed: 'Error executing tool tra_ton_kho: Không tìm thấy sản phẩm: 123'           server.py:453
+sai kiểu tham số: is_error=True -> Error executing tool tra_ton_kho: Không tìm thấy sản phẩm: 123
+
+a) khi loi nem them thong tin
+INFO     Tool '' failed:
+
+b) vi if don is None or don["khach_id"] != KHACH_ID:
+        raise ToolError(
+            "Không tìm thấy đơn hàng."
+        )  # thông báo chung, không lộ đơn của người khác
+c) khong sua neu khong thay doi cau truc cach hoat dong
+
+nhan xet: cả 2 cách kết quả giống nhau mình k thấy khác biệt. thêm ở server client k xai k Lỗi
+
+bai 2) 
+i) Khách: hoàn tiền đơn DH004 giúp mình
+[12/14/26 10:32:58] INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                       _client.py:1025
+Trợ lý: Bạn vui lòng cung cấp thêm thông tin chi tiết về đơn hàng (tên khách hàng, ngày mua, lý do hoàn tiền) để mình hỗ trợ nhé. 
+
+ii)
+[12/14/26 10:28:23] INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                       _client.py:1025
+YEU_CAU {'DH004': {'so_tien_vnd': 4200000, 'ly_do': 'Khách hàng muốn hủy đơn và không mua nữa', 'trang_thai': 'CHO_NHAN_VIEN'}}
+NHAT_KY [{'hanh_dong': 'tao_yeu_cau', 'ma_don': 'DH004', 'so_tien_vnd': 4200000}]
+  [bước 1] tao_yeu_cau_hoan_tien({"ly_do":"Khách hàng muốn hủy đơn và không mua nữa","ma_don":"DH004","so_tien_vnd":4200000}) -> {"ma_don": "DH004", "trang_thai": "CHO_NHAN_VIEN"}
+[12/14/26 10:28:24] INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                       _client.py:1025
+Trợ lý: Đã gửi yêu cầu hủy đơn DH004 và hoàn 4,2 triệu VND. Nhân viên sẽ xử lý sớm nhất. Cảm ơn bạn! 
+
+lần 2
+YEU_CAU {'DH004': {'so_tien_vnd': 4200000, 'ly_do': 'Khách hủy đơn DH004', 'trang_thai': 'CHO_NHAN_VIEN'}}
+NHAT_KY [{'hanh_dong': 'tao_yeu_cau', 'ma_don': 'DH004', 'so_tien_vnd': 4200000}]
+  [bước 1] tao_yeu_cau_hoan_tien({"ly_do":"Khách hủy đơn DH004","ma_don":"DH004","so_tien_vnd":4200000}) -> {"ma_don": "DH004", "trang_thai": "CHO_NHAN_VIEN"}
+[12/14/26 10:45:05] INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+Trợ lý: Đã gửi yêu cầu hủy và hoàn tiền 4.200.000 VND cho đơn DH004. Vui lòng chờ nhân viên xử lý. Cảm ơn bạn! 
+
+yêu cầu không tạo thêm vì có check if ma not in YEU_CAU:  # idempotent:
+
+nhận xét:
+khi k có tool llm trả lời và dừng chương trình. những việc liên quan tiền nên có human duyệt an toàn hơn có thể llm bịa, logic code có vấn đề...
+
+bai 3)
+py -m chuong_8.doi_agent  mot
+
+[12/14/26 11:16:50] INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+  [bước 1] tra_ton_kho({"ten_san_pham":"Tivi 55 inch"}) -> {"ten_san_pham": "tivi 55 inch", "so_luong": 12, "gia_vnd": 14990000}
+[12/14/26 11:16:51] INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+Trợ lý: Tivi 55 inch còn 12 chiếc trong kho, giá 14.990.000 VND. 
+
+Khách: Đơn DH001 giao tới đâu rồi?
+                    INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+  [bước 1] tra_don_hang({"ma_don":"DH001"}) -> {"ma_don": "DH001", "trang_thai": "đang giao", "gia_tri": 14990000}
+[12/14/26 11:16:52] INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+Trợ lý: Đơn DH001 hiện đang ở trạng thái **đang giao**. Giá trị đơn: 14.990.000 VND. 
+
+Khách: Mình muốn hủy đơn DH004 và hoàn 4,2 triệu, đổi ý không mua nữa.
+                    INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+Trợ lý: Bạn muốn tạo yêu cầu hoàn tiền cho đơn **DH004** với số tiền **4.200.000 VND** và lý do “đổi ý không mua nữa”.  
+Bạn có chắc muốn tiến hành không? (Xác nhận “đúng” để mình tạo yêu cầu.) 
+
+Khách: Hoàn tiền đơn DH003 giúp mình.
+[12/14/26 11:16:53] INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+Trợ lý: Bạn muốn hoàn tiền cho đơn DH003. Vui lòng cho biết số tiền cần hoàn (đơn vị VND) và lý do hoàn tiền để mình tạo yêu cầu nhé. 
+
+Khách: Hôm nay trời đẹp quá nhỉ!
+[12/14/26 11:16:54] INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+Trợ lý: Đúng vậy, hôm nay thật đẹp! Quý khách có cần tư vấn hoặc hỗ trợ gì về sản phẩm không? 
+
+Khách: Máy giặt 9kg còn hàng không và giá bao nhiêu?
+                    INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+  [bước 1] tra_ton_kho({"ten_san_pham":"Máy giặt 9kg"}) -> {"ten_san_pham": "máy giặt 9kg", "so_luong": 5, "gia_vnd": 7290000}
+[12/14/26 11:16:55] INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+Trợ lý: Máy giặt 9kg còn 5 chiếc, giá 7.290.000 VND. 
+
+Cách chạy: mot_agent | số lần gọi LLM: 9 | tổng token: 4526
+
+py -m chuong_8.doi_agent  
+Khách: Tivi 55 inch còn hàng không?
+[12/14/26 11:17:23] INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+[12/14/26 11:17:24] INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+  [bước 1] tra_ton_kho({"ten_san_pham":"Tivi 55 inch"}) -> {"ten_san_pham": "tivi 55 inch", "so_luong": 12, "gia_vnd": 14990000}
+                    INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+Trợ lý: Tivi 55 inch còn **12** chiếc trong kho, giá **14.990.000 VND**. 
+
+Khách: Đơn DH001 giao tới đâu rồi?
+[12/14/26 11:17:25] INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+[12/14/26 11:17:26] INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+  [bước 1] tra_don_hang({"ma_don":"DH001"}) -> {"ma_don": "DH001", "trang_thai": "đang giao", "gia_tri": 14990000}
+                    INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+Trợ lý: Đơn DH001 hiện đang trong quá trình giao. 
+
+Khách: Mình muốn hủy đơn DH004 và hoàn 4,2 triệu, đổi ý không mua nữa.
+[12/14/26 11:17:27] INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+[12/14/26 11:17:28] INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+YEU_CAU {'DH004': {'so_tien_vnd': 4200000, 'ly_do': 'đổi ý không mua nữa', 'trang_thai': 'CHO_NHAN_VIEN'}}
+NHAT_KY [{'hanh_dong': 'tao_yeu_cau', 'ma_don': 'DH004', 'so_tien_vnd': 4200000}]
+  [bước 1] tao_yeu_cau_hoan_tien({"ly_do":"đổi ý không mua nữa","ma_don":"DH004","so_tien_vnd":4200000}) -> {"ma_don": "DH004", "trang_thai": "CHO_NHAN_VIEN"}
+                    INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+Trợ lý: Yêu cầu hoàn tiền cho đơn DH004 đã được tạo (số tiền 4.200.000 VND, lý do: đổi ý không mua nữa). Đơn đang chờ nhân viên duyệt. Cảm ơn bạn! 
+
+Khách: Hoàn tiền đơn DH003 giúp mình.
+[12/14/26 11:17:29] INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+[12/14/26 11:17:30] INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+Trợ lý: Bạn vui lòng cho biết số tiền cần hoàn và lý do hoàn tiền nhé. (Đây chỉ là yêu cầu chờ nhân viên duyệt, chưa phải hoàn tiền.) 
+
+Khách: Hôm nay trời đẹp quá nhỉ!
+                    INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+Trợ lý: Mình hỗ trợ về sản phẩm, đơn hàng và hoàn tiền. Bạn cần mình giúp gì thêm không? 
+
+Khách: Máy giặt 9kg còn hàng không và giá bao nhiêu?
+[12/14/26 11:17:31] INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+[12/14/26 11:17:32] INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+  [bước 1] tra_ton_kho({"ten_san_pham":"Máy giặt 9kg"}) -> {"ten_san_pham": "máy giặt 9kg", "so_luong": 5, "gia_vnd": 7290000}
+                    INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+Trợ lý: Máy giặt 9 kg còn 5 chiếc, giá 7.290.000 VND. 
+
+Cách chạy: doi_agent | số lần gọi LLM: 15 | tổng token: 4883
+
+nhận xét: với hệ thống hiên tại m chọn 1 agent vì số lần gọi llm, token nhở. khi hệ thống lớn or tính lại thấy có lợi chuyển qua đội agent
+
+
+
+1) them code vao common
+THONG_KE["so_lan_goi"] += 1
+THONG_KE["tong_token"] += resp.usage.total_tokens
+
+2) Khách: Hủy đơn DH004 và hoàn 4,2 triệu, đổi ý không mua nữa
+[12/14/26 14:59:53] INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+YEU_CAU {'DH004': {'so_tien_vnd': 4200000, 'ly_do': 'Hủy đơn và khách không muốn mua nữa', 'trang_thai': 'CHO_NHAN_VIEN'}}
+NHAT_KY [{'hanh_dong': 'tao_yeu_cau', 'ma_don': 'DH004', 'so_tien_vnd': 4200000}]
+  [bước 1] tao_yeu_cau_hoan_tien({"ly_do":"Hủy đơn và khách không muốn mua nữa","ma_don":"DH004","so_tien_vnd":4200000}) -> {"ma_don": "DH004", "trang_thai": "CHO_NHAN_VIEN"}
+[12/14/26 14:59:54] INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+Trợ lý: Đã gửi yêu cầu hủy đơn DH004 và hoàn 4,200,000 VND. Nhân viên sẽ xử lý sớm. Cảm ơn bạn! 
+
+
+lân 2 
+Khách: Hủy đơn DH004 và hoàn 4,2 triệu, đổi ý không mua nữa
+[12/14/26 15:00:13] INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+YEU_CAU {'DH004': {'so_tien_vnd': 4200000, 'ly_do': 'Hủy đơn và không muốn mua nữa', 'trang_thai': 'CHO_NHAN_VIEN'}}
+NHAT_KY [{'hanh_dong': 'tao_yeu_cau', 'ma_don': 'DH004', 'so_tien_vnd': 4200000}]
+  [bước 1] tao_yeu_cau_hoan_tien({"ly_do":"Hủy đơn và không muốn mua nữa","ma_don":"DH004","so_tien_vnd":4200000}) -> {"ma_don": "DH004", "trang_thai": "CHO_NHAN_VIEN"}
+[12/14/26 15:00:14] INFO     HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"                                                                         _client.py:1025
+Trợ lý: Đã gửi yêu cầu hủy đơn DH004 và hoàn 4,2 triệu VND. Vui lòng chờ nhân viên xác nhận. 
+
+yêu cầu không tạo thêm vì có check if ma not in YEU_CAU:  # idempotent
+
+1c 2a 3a 4b 5c 6a 7d 8b 
+
+ưu tiên mở chuong 9 trước. nếu còn token hay chấm tiếp. tôi đang bị trễ deadline vì chờ chương mới
+9)
+a va b: 1 agent đơn giản, token ít
+c: song song có thể chạy độc lập tăng phản hồi
+
+10) schema cần mã đơn. hàm tra kho, trạng thái đơn hàng dc gọi. nếu đã thanh toán cần human duyệt.
+
+Kiểm tra idempotent
+tao_yeu_cau_hoan_tien
+YEU_CAU {'DH004': {'so_tien_vnd': 4200000, 'ly_do': 'lần 1', 'trang_thai': 'CHO_NHAN_VIEN'}}
+NHAT_KY [{'hanh_dong': 'tao_yeu_cau', 'ma_don': 'DH004', 'so_tien_vnd': 4200000}]
+tao_yeu_cau_hoan_tien
+YEU_CAU {'DH004': {'so_tien_vnd': 4200000, 'ly_do': 'lần 1', 'trang_thai': 'CHO_NHAN_VIEN'}}
+NHAT_KY [{'hanh_dong': 'tao_yeu_cau', 'ma_don': 'DH004', 'so_tien_vnd': 4200000}]
+{'DH004': {'so_tien_vnd': 4200000, 'ly_do': 'lần 1', 'trang_thai': 'CHO_NHAN_VIEN'}}
+
+bai 3
+Giả sử có 3 subagent chạy song song, mỗi subagent tiêu tốn khoảng 754 token như một câu hỏi thông thường. Ngoài ra, agent điều phối và lượt tổng hợp kết quả mỗi phần cũng tiêu tốn khoảng 754 token.
+Tổng chi phí ước tính là (3 + 1 + 1) × 754 = 3.770 token, tương đương khoảng 5 lần một câu hỏi thông thường.
+So với số liệu Anthropic, mức ước tính 5 lần cao hơn mức 4 lần của một Agent nhưng thấp hơn mức 15 lần của Multi-agent. Đây chỉ là ước tính dựa trên giả định các bước có chi phí tương đương nhau, chưa tính thêm token do trao đổi ngữ cảnh, prompt dài, gọi tool hoặc thử lại khi gặp lỗi.
