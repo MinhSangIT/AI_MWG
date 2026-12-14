@@ -58,6 +58,11 @@ Chương 4 dạy bạn xây dựng Agent/Workflow,
 chương 5 dạy Agent tìm kiếm tri thức, 
 chương 6 dạy cách xây dựng Workflow có trạng thái, có thể dừng, chờ người và tiếp tục sau đó
 
+chuong 8:
+$env:PYTHONPATH = (Get-Location).Path
+mcp run chuong_8/cua_hang_mcp.py --transport streamable-http
 
+germini 
+$env:PYTHONPATH = "."; mcp run chuong_8/cua_hang_mcp.py --transport streamable-http
 
 chưa xong: code chạy py -m chuong_4.router. flow chính sách
